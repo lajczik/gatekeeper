@@ -410,6 +410,19 @@ values:
       condition:
         json: "host-ip=true"
 
+    # https://vpndetection.io/?utm_source=github&utm_medium=referral&utm_campaign=integration-gatekeeper-mc
+    #
+    # Free Key: VPN and Tor flags on every lookup.
+    # Paid Key: adds the public and residential proxy flags.
+    # False positive rate: LOW
+    vpndetection_io:
+      enabled: false
+      url: "https://api.vpndetection.io/%address%"
+      headers:
+        - "Authorization:Bearer {API_KEY}"
+      condition:
+        json: "is_vpn=true|is_tor=true|is_pubproxy=true|is_resproxy=true"
+
     # https://api.zowi.gay/
     #
     # No Key / Free limited, Paid higher.
